@@ -33,10 +33,11 @@ import { ref } from 'vue';
 import { useI18n } from 'vue-i18n';
 
 const { locale } = useI18n({ useScope: 'global' });
-locale.value = localStorage.getItem('locale') || 'zh-TW';
+const savedLocale = localStorage.getItem('locale');
+// 只接受目前支援的語言，以前存過的其他語言（例如已移除的簡體中文）改回繁體中文
+locale.value = savedLocale && ['zh-TW', 'en-US', 'vi-VN', 'th-TH'].includes(savedLocale) ? savedLocale : 'zh-TW';
 const localeOptions = ref([
   { value: 'zh-TW', label: '繁體中文' },
-  { value: 'zh-CN', label: '简体中文' },
   { value: 'en-US', label: 'English' },
   { value: 'vi-VN', label: 'Tiếng Việt' },
   { value: 'th-TH', label: 'ไทย' },
